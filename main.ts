@@ -20,6 +20,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { deflateSync } from 'node:zlib';
+import { verifyPNG } from './verify.ts';
 
 // ------------------------------------------------------------------ canvas
 
@@ -622,6 +623,7 @@ function main(): void {
   const png = encodePNG();
   const outPath = join(outDir, 'entry.png');
   writeFileSync(outPath, png);
+  verifyPNG(outPath);
   if (png.length > 1048576) {
     console.error(`entry.png is ${png.length} bytes, over the 1 MiB gate cap`);
     process.exitCode = 1;
